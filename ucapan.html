@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semangat Untukmu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#ff758c,#ff7eb3);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:45px;
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation:fade 1.2s;
+    z-index:5;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+margin:20px 0;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#764ba2;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ffebf1;
+}
+
+#quote{
+margin-top:25px;
+font-size:23px;
+font-weight:600;
+min-height:70px;
+transition:.5s;
+}
+
+.clock{
+margin-top:25px;
+font-size:18px;
+opacity:.9;
+}
+
+.heart{
+position:absolute;
+bottom:-30px;
+font-size:20px;
+animation:fly linear forwards;
+pointer-events:none;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg) scale(1.5);
+opacity:0;
+}
+}
+
+footer{
+margin-top:35px;
+font-size:14px;
+opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1> Semangat HENI & RATIH </h1>
+
+<p>
+Hai teman! ❤️<br><br>
+
+Kalau hari ini terasa berat, ingatlah AKU, MARTHA TEMANMU YANG PALING CANTIK.
+
+Aku percaya kamu bisa melewati semua ini.
+Jangan menyerah ya!
+</p>
+
+<button onclick="semangat()">
+💌 Beri Aku Semangat Lagi
+</button>
+
+<div id="quote">
+✨ Kamu lebih hebat daripada yang kamu pikirkan.
+</div>
+
+<div class="clock" id="jam"></div>
+
+<footer>
+Dibuat dengan ❤️ khusus untuk seseorang yang hebat.
+</footer>
+
+</div>
+
+<script>
+
+const quotes=[
+
+"🌈 Tidak apa-apa berjalan pelan, yang penting jangan berhenti.",
+
+"💪 Kamu jauh lebih kuat daripada rasa takutmu.",
+
+"⭐ Setiap perjuangan akan menemukan hasilnya.",
+
+"🌸 Jangan menyerah hanya karena hari ini sulit.",
+
+"❤️ Aku percaya kamu pasti bisa.",
+
+"😊 Kamu hebat. Jangan pernah meragukan dirimu.",
+
+"✨ Teruslah bermimpi dan berusaha.",
+
+"🌻 Senyummu bisa membuat harimu lebih baik.",
+
+"🔥 Kesuksesan dimulai dari keberanian mencoba.",
+
+"💖 Apa pun yang terjadi, tetaplah menjadi dirimu sendiri."
+
+];
+
+function semangat(){
+
+let random=Math.floor(Math.random()*quotes.length);
+
+document.getElementById("quote").innerHTML=quotes[random];
+
+for(let i=0;i<15;i++){
+buatHati();
+}
+
+}
+
+function buatHati(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💗","💓"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(function(){
+
+const now=new Date();
+
+document.getElementById("jam").innerHTML=
+"🕒 "+now.toLocaleTimeString('id-ID');
+
+},1000);
+
+// Hati otomatis
+setInterval(buatHati,500);
+
+</script>
+
+</body>
+</html>
